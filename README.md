@@ -4,7 +4,7 @@ Generates I2P `.b32.i2p` vanity addresses (eepsites). It writes a standard
 i2pd-compatible 679-byte `PrivateKeys` `.dat` whose base32 address starts with a
 prefix you pick.
 
-On a 32-thread box it does about 95 million candidates/sec, roughly 130x faster
+On a 32-thread CPU it does about 95 million candidates/sec, roughly 130x faster
 than a naive Python generator that regenerates the keypair every attempt. A
 7-character prefix drops from an overnight run to about 6 minutes.
 
@@ -100,17 +100,6 @@ printf "%s.b32.i2p\n" "$(head -c 391 eepsite.dat | sha256sum | cut -d' ' -f1 \
 The `.dat` is your private key, written in plaintext (i2pd needs it that way) at
 mode `0600`. In-memory key material is zeroized on drop. The tool makes no
 network connections.
-
-## Development
-
-```
-cargo test
-```
-
-The tests check generated keys against an independent SHA-256/base32 derivation,
-confirm the stored Ed25519 key signs for the published identity, and drive the
-CLI end to end. `fuzz/` holds cargo-fuzz targets for the prefix matcher and the
-argument parser (`cargo fuzz run matcher`, needs a nightly toolchain).
 
 ## License
 
